@@ -1,0 +1,18 @@
+{
+  "name": "cometbft-uptime",
+  "version": "1.0.0",
+  "description": "Who signed every block of a CometBFT chain: uptime and outages of every validator, kept for good",
+  "type": "module",
+  "main": "indexer.mjs",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning indexer.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=22.13" },
+  "repository": { "type": "git", "url": "git+https://github.com/InnoSNode/cometbft-uptime.git" },
+  "homepage": "https://explorer.innos.one/kiichain/staking",
+  "keywords": ["cometbft", "tendermint", "cosmos-sdk", "validator", "uptime", "missed-blocks"],
+  "author": "InnoS <ops@innos.one> (https://innos.one)",
+  "license": "MIT",
+  "private": true
+}

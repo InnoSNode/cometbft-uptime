@@ -1,0 +1,15 @@
+services:
+  uptime:
+    image: node:22-alpine
+    restart: unless-stopped
+    command: ["node", "--disable-warning=ExperimentalWarning", "/app/indexer.mjs"]
+    environment:
+      CHAINS: "kiichain=https://kiichain-rpc.innos.one"
+      REST: "kiichain=https://kiichain-api.innos.one"
+      DATA_DIR: /data
+    volumes:
+      - ./indexer.mjs:/app/indexer.mjs:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8080:8080" # this machine only; put a reverse proxy in front to open it
+    stop_grace_period: 30s
